@@ -37,6 +37,38 @@
     { label: 'Grades de Proteção', url: '/acessorios-grades-de-protecao', img: '/uploads/produto_fotos/2_20260311175454_g30.jpg' }
   ];
 
+  // Bento editorial por ambiente na Home (substitui o primeiro mosaico .area-lks)
+  var HOME_ENVIRONMENTS = [
+    {
+      eyebrow: 'COZINHA',
+      title: 'Cubas Farm Sink',
+      subtitle: 'Simples, duplas e com calha integrada em SSM',
+      url: '/farm-sink-simples',
+      img: '/uploads/produto_fotos/20260610105013078256_674.jpg'
+    },
+    {
+      eyebrow: 'BANHEIRO & LAVABO',
+      title: 'Bancadas & Apoio',
+      subtitle: 'Design monolítico e toque acetinado para banheiros',
+      url: '/banheiro',
+      img: '/uploads/produto_fotos/20251210125835_prisma_120cm_com_saia.png'
+    },
+    {
+      eyebrow: 'LAVANDERIA & GOURMET',
+      title: 'Tanques & Embutir',
+      subtitle: 'Alta resistência e acabamento sem emendas',
+      url: '/tanques-farm-sink',
+      img: '/uploads/produto_fotos/20260610123401086810_674.jpg'
+    },
+    {
+      eyebrow: 'COMPLEMENTOS',
+      title: 'Acessórios & Metais',
+      subtitle: 'Torneiras, grades de proteção e válvulas',
+      url: '/acessorios',
+      img: '/uploads/produto_fotos/20220325171307_torneiradacozinhadebronzeantigoque_main2.jpg'
+    }
+  ];
+
   // 1. Injeta o CSS automaticamente com base na URL deste proprio script
   if (!document.getElementById('da-novo-layout-css')) {
     var scriptEl = document.currentScript;
@@ -205,7 +237,54 @@
     setTimeout(updateArrows, 400);
   }
 
-  // 4. Carrosseis de produtos em widescreen (5 cols em >=1380px, 6 cols em >=1680px)
+  // 4. Bento Editorial por Ambiente na Home (4 cards lado a lado em widescreen)
+  function initEnvironmentBento() {
+    var firstLks = document.querySelector('.area-lks:not(.mt)');
+    if (!firstLks || document.getElementById('da-env-bento')) return;
+
+    var section = document.createElement('section');
+    section.id = 'da-env-bento';
+    section.className = 'da-env-bento';
+    section.setAttribute('aria-label', 'Explore por ambiente');
+
+    var inner = document.createElement('div');
+    inner.className = 'da-env-bento__inner';
+
+    var header = document.createElement('div');
+    header.className = 'da-env-bento__header';
+    header.innerHTML =
+      '<h2 class="da-env-bento__heading">Explore por ambiente</h2>' +
+      '<p class="da-env-bento__lead">Superfície Sólida Mineral sob medida para cada projeto</p>';
+
+    var grid = document.createElement('div');
+    grid.className = 'da-env-bento__grid';
+
+    for (var i = 0; i < HOME_ENVIRONMENTS.length; i++) {
+      var env = HOME_ENVIRONMENTS[i];
+      var card = document.createElement('a');
+      card.className = 'da-env-bento__card';
+      card.href = env.url;
+      card.innerHTML =
+        '<img class="da-env-bento__img" src="' + env.img + '" alt="' + env.title + '" loading="lazy">' +
+        '<div class="da-env-bento__scrim"></div>' +
+        '<div class="da-env-bento__content">' +
+          '<span class="da-env-bento__eyebrow">' + env.eyebrow + '</span>' +
+          '<h3 class="da-env-bento__title">' + env.title + '</h3>' +
+          '<p class="da-env-bento__sub">' + env.subtitle + '</p>' +
+          '<span class="da-env-bento__cta">Explorar <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>' +
+        '</div>';
+      grid.appendChild(card);
+    }
+
+    inner.appendChild(header);
+    inner.appendChild(grid);
+    section.appendChild(inner);
+
+    firstLks.classList.add('da-replaced-lks');
+    firstLks.parentNode.insertBefore(section, firstLks);
+  }
+
+  // 5. Carrosseis de produtos em widescreen (5 cols em >=1380px, 6 cols em >=1680px)
   function upgradeProductSwipers() {
     var els = document.querySelectorAll('.slider-produtos');
     for (var i = 0; i < els.length; i++) {
@@ -245,6 +324,7 @@
 
   function initAll() {
     initCategoryCircles();
+    initEnvironmentBento();
     watchProductSwipers();
 
     var hero = document.getElementById('area-slider-home');

@@ -12308,3 +12308,252 @@ html body #da-cat-circles .da-cat-circles__nav:disabled {
 		gap: 18px !important;
 	}
 }
+
+
+/* ============================================================================
+   BENTO EDITORIAL POR AMBIENTE NA HOME (#da-env-bento)
+   4 cards arquitetonicos lado a lado (altura controlada, estilo Zerezes/Dexco)
+   ============================================================================ */
+html body .area-lks.da-replaced-lks {
+	display: none !important;
+}
+
+html body #da-env-bento {
+	width: 100% !important;
+	clear: both !important;
+	padding: 28px 0 36px 0 !important;
+	margin: 0 !important;
+	background: var(--surface-canvas) !important;
+	box-sizing: border-box !important;
+}
+
+html body #da-env-bento .da-env-bento__inner {
+	width: calc(100% - 40px) !important;
+	max-width: 1840px !important;
+	margin: 0 auto !important;
+	box-sizing: border-box !important;
+}
+
+html body #da-env-bento .da-env-bento__header {
+	display: flex !important;
+	align-items: baseline !important;
+	justify-content: space-between !important;
+	gap: 16px !important;
+	margin-bottom: 18px !important;
+}
+
+html body #da-env-bento .da-env-bento__heading {
+	margin: 0 !important;
+	font-family: var(--font-heading) !important;
+	font-size: 24px !important;
+	font-weight: 500 !important;
+	line-height: 1.2 !important;
+	letter-spacing: -0.015em !important;
+	color: var(--color-azul-onix) !important;
+}
+
+html body #da-env-bento .da-env-bento__lead {
+	margin: 0 !important;
+	font-family: var(--font-body) !important;
+	font-size: 14px !important;
+	font-weight: 400 !important;
+	color: var(--color-cinza-mineral) !important;
+}
+
+html body #da-env-bento .da-env-bento__grid {
+	display: grid !important;
+	grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+	gap: 18px !important;
+}
+
+html body #da-env-bento .da-env-bento__card {
+	position: relative !important;
+	display: flex !important;
+	flex-direction: column !important;
+	justify-content: flex-end !important;
+	height: 430px !important;
+	border-radius: 18px !important;
+	overflow: hidden !important;
+	background: var(--color-azul-onix) !important;
+	text-decoration: none !important;
+	box-shadow: 0 4px 18px rgba(27, 33, 45, 0.08) !important;
+	transition: transform 260ms var(--easing-default), box-shadow 260ms var(--easing-default) !important;
+}
+
+html body #da-env-bento .da-env-bento__card:hover {
+	transform: translateY(-4px) !important;
+	box-shadow: 0 14px 32px rgba(27, 33, 45, 0.16) !important;
+}
+
+html body #da-env-bento .da-env-bento__img {
+	position: absolute !important;
+	inset: 0 !important;
+	width: 100% !important;
+	height: 100% !important;
+	object-fit: cover !important;
+	object-position: center !important;
+	transition: transform 520ms var(--easing-default) !important;
+}
+
+html body #da-env-bento .da-env-bento__card:hover .da-env-bento__img {
+	transform: scale(1.05) !important;
+}
+
+html body #da-env-bento .da-env-bento__scrim {
+	position: absolute !important;
+	inset: 0 !important;
+	background: linear-gradient(180deg, rgba(27, 33, 45, 0.04) 28%, rgba(27, 33, 45, 0.52) 66%, rgba(27, 33, 45, 0.88) 100%) !important;
+	pointer-events: none !important;
+}
+
+html body #da-env-bento .da-env-bento__content {
+	position: relative !important;
+	z-index: 2 !important;
+	padding: 24px 24px 26px 24px !important;
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: flex-start !important;
+	gap: 6px !important;
+}
+
+html body #da-env-bento .da-env-bento__eyebrow {
+	font-family: var(--font-body) !important;
+	font-size: 11px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0.1em !important;
+	text-transform: uppercase !important;
+	color: rgba(255, 255, 255, 0.82) !important;
+}
+
+html body #da-env-bento .da-env-bento__title {
+	margin: 0 !important;
+	font-family: var(--font-heading) !important;
+	font-size: 24px !important;
+	font-weight: 500 !important;
+	line-height: 1.15 !important;
+	letter-spacing: -0.01em !important;
+	color: #ffffff !important;
+}
+
+html body #da-env-bento .da-env-bento__sub {
+	margin: 0 0 10px 0 !important;
+	font-family: var(--font-body) !important;
+	font-size: 13.5px !important;
+	font-weight: 400 !important;
+	line-height: 1.4 !important;
+	color: rgba(255, 255, 255, 0.84) !important;
+	max-width: 28ch !important;
+}
+
+html body #da-env-bento .da-env-bento__cta {
+	display: inline-flex !important;
+	align-items: center !important;
+	gap: 7px !important;
+	padding: 9px 16px !important;
+	border-radius: var(--radius-full) !important;
+	background: #ffffff !important;
+	color: var(--color-azul-onix) !important;
+	font-family: var(--font-body) !important;
+	font-size: 13px !important;
+	font-weight: 600 !important;
+	line-height: 1 !important;
+	transition: background-color 200ms var(--easing-default), color 200ms var(--easing-default), transform 200ms var(--easing-default) !important;
+}
+
+html body #da-env-bento .da-env-bento__card:hover .da-env-bento__cta {
+	background: var(--color-azul-onix) !important;
+	color: #ffffff !important;
+}
+
+/* Segundo bloco de banners (.area-lks.mt) em 4 colunas compactas no desktop widescreen */
+@media (min-width: 1280px) {
+	html body .area-lks.mt .lks {
+		display: grid !important;
+		grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+		gap: 18px !important;
+	}
+
+	html body .area-lks.mt .lks a {
+		width: 100% !important;
+		margin: 0 !important;
+		border-radius: 16px !important;
+		overflow: hidden !important;
+	}
+
+	html body .area-lks.mt .lks a img {
+		width: 100% !important;
+		height: auto !important;
+		display: block !important;
+	}
+}
+
+@media (max-width: 1200px) and (min-width: 769px) {
+	html body #da-env-bento .da-env-bento__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+		gap: 16px !important;
+	}
+
+	html body #da-env-bento .da-env-bento__card {
+		height: 330px !important;
+	}
+}
+
+@media (max-width: 768px) {
+	html body #da-env-bento {
+		padding: 18px 0 24px 0 !important;
+	}
+
+	html body #da-env-bento .da-env-bento__inner {
+		width: 100% !important;
+		max-width: 100% !important;
+	}
+
+	html body #da-env-bento .da-env-bento__header {
+		flex-direction: column !important;
+		gap: 4px !important;
+		padding: 0 16px !important;
+		margin-bottom: 14px !important;
+	}
+
+	html body #da-env-bento .da-env-bento__heading {
+		font-size: 20px !important;
+	}
+
+	html body #da-env-bento .da-env-bento__lead {
+		font-size: 13px !important;
+	}
+
+	html body #da-env-bento .da-env-bento__grid {
+		display: flex !important;
+		flex-direction: row !important;
+		flex-wrap: nowrap !important;
+		overflow-x: auto !important;
+		overflow-y: hidden !important;
+		gap: 12px !important;
+		padding: 0 16px 6px 16px !important;
+		scroll-padding-left: 16px !important;
+		scroll-snap-type: x mandatory !important;
+		-webkit-overflow-scrolling: touch !important;
+		touch-action: pan-x !important;
+		scrollbar-width: none !important;
+	}
+
+	html body #da-env-bento .da-env-bento__grid::-webkit-scrollbar {
+		display: none !important;
+	}
+
+	html body #da-env-bento .da-env-bento__card {
+		flex: 0 0 78vw !important;
+		max-width: 310px !important;
+		height: 340px !important;
+		scroll-snap-align: start !important;
+	}
+
+	html body #da-env-bento .da-env-bento__content {
+		padding: 18px 18px 20px 18px !important;
+	}
+
+	html body #da-env-bento .da-env-bento__title {
+		font-size: 21px !important;
+	}
+}
