@@ -178,9 +178,12 @@
     anchor.parentNode.insertBefore(section, anchor.nextSibling);
 
     function updateArrows() {
+      var fullWidth = inner.getBoundingClientRect().width || track.clientWidth;
+      var hasOverflow = track.scrollWidth > fullWidth + 4;
+      section.classList.toggle('has-overflow', hasOverflow);
       var maxScroll = track.scrollWidth - track.clientWidth;
-      prevBtn.disabled = track.scrollLeft <= 4;
-      nextBtn.disabled = maxScroll <= 4 || track.scrollLeft >= maxScroll - 4;
+      prevBtn.disabled = !hasOverflow || track.scrollLeft <= 4;
+      nextBtn.disabled = !hasOverflow || maxScroll <= 4 || track.scrollLeft >= maxScroll - 4;
     }
 
     prevBtn.addEventListener('click', function () {
@@ -193,7 +196,13 @@
 
     track.addEventListener('scroll', updateArrows, { passive: true });
     window.addEventListener('resize', updateArrows);
+    window.addEventListener('load', updateArrows);
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(updateArrows);
+      ro.observe(track);
+    }
     setTimeout(updateArrows, 100);
+    setTimeout(updateArrows, 400);
   }
 
   function initAll() {

@@ -12004,10 +12004,14 @@ html body #da-cat-circles .da-cat-circles__inner {
 	width: 100% !important;
 	max-width: 1440px !important;
 	margin: 0 auto !important;
-	padding: 0 64px !important;
+	padding: 0 !important;
 	display: flex !important;
 	align-items: center !important;
 	box-sizing: border-box !important;
+}
+
+html body #da-cat-circles.has-overflow .da-cat-circles__inner {
+	padding: 0 56px !important;
 }
 
 html body #da-cat-circles .da-cat-circles__track {
@@ -12104,13 +12108,17 @@ html body #da-cat-circles .da-cat-circles__nav {
 	border: none !important;
 	background: var(--color-azul-onix) !important;
 	color: #ffffff !important;
-	display: inline-flex !important;
+	display: none !important;
 	align-items: center !important;
 	justify-content: center !important;
 	cursor: pointer !important;
 	box-shadow: 0 4px 12px rgba(27, 33, 45, 0.16) !important;
 	z-index: 10 !important;
 	transition: opacity 180ms var(--easing-default), background-color 180ms var(--easing-default), transform 180ms var(--easing-default) !important;
+}
+
+html body #da-cat-circles.has-overflow .da-cat-circles__nav {
+	display: inline-flex !important;
 }
 
 html body #da-cat-circles .da-cat-circles__nav--prev {
@@ -12138,18 +12146,22 @@ html body #da-cat-circles .da-cat-circles__nav:disabled {
 		padding: 18px 0 6px 0 !important;
 	}
 
-	html body #da-cat-circles .da-cat-circles__inner {
+	html body #da-cat-circles .da-cat-circles__inner,
+	html body #da-cat-circles.has-overflow .da-cat-circles__inner {
 		padding: 0 !important;
 	}
 
-	html body #da-cat-circles .da-cat-circles__nav {
+	html body #da-cat-circles .da-cat-circles__nav,
+	html body #da-cat-circles.has-overflow .da-cat-circles__nav {
 		display: none !important;
 	}
 
 	html body #da-cat-circles .da-cat-circles__track {
+		justify-content: flex-start !important;
 		gap: 14px !important;
-		padding: 4px 12px 8px 12px !important;
-		scroll-padding-left: 12px !important;
+		padding: 4px 16px 8px 16px !important;
+		scroll-padding-left: 16px !important;
+		touch-action: pan-x !important;
 	}
 
 	html body #da-cat-circles .da-cat-circles__item {
@@ -12216,6 +12228,10 @@ html body #da-cat-circles .da-cat-circles__nav:disabled {
 	html body #da-cat-circles .da-cat-circles__inner {
 		width: calc(100% - 40px) !important;
 		max-width: 1840px !important;
+		padding: 0 !important;
+	}
+
+	html body #da-cat-circles.has-overflow .da-cat-circles__inner {
 		padding: 0 56px !important;
 	}
 
