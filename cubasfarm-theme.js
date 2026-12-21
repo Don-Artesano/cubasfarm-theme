@@ -205,8 +205,47 @@
     setTimeout(updateArrows, 400);
   }
 
+  // 4. Carrosseis de produtos em widescreen (5 cols em >=1380px, 6 cols em >=1680px)
+  function upgradeProductSwipers() {
+    var els = document.querySelectorAll('.slider-produtos');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      var sw = el.swiper;
+      if (!sw || el.dataset.daSwiperUpgraded === '1') continue;
+      el.dataset.daSwiperUpgraded = '1';
+
+      var baseBp = (sw.originalParams && sw.originalParams.breakpoints) || sw.params.breakpoints || {};
+      var nextBp = {};
+      for (var k in baseBp) {
+        if (Object.prototype.hasOwnProperty.call(baseBp, k)) nextBp[k] = baseBp[k];
+      }
+      nextBp[1025] = { slidesPerView: 4, spaceBetween: 18 };
+      nextBp[1380] = { slidesPerView: 5, spaceBetween: 18 };
+      nextBp[1680] = { slidesPerView: 6, spaceBetween: 18 };
+
+      sw.params.breakpoints = nextBp;
+      if (sw.originalParams) sw.originalParams.breakpoints = nextBp;
+      if (typeof sw.setBreakpoint === 'function') sw.setBreakpoint();
+      if (typeof sw.update === 'function') sw.update();
+    }
+  }
+
+  function watchProductSwipers() {
+    upgradeProductSwipers();
+    if (!window.MutationObserver) return;
+    var root = document.getElementById('wrapper') || document.body;
+    if (!root) return;
+    var timer = null;
+    var obs = new MutationObserver(function () {
+      clearTimeout(timer);
+      timer = setTimeout(upgradeProductSwipers, 80);
+    });
+    obs.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+  }
+
   function initAll() {
     initCategoryCircles();
+    watchProductSwipers();
 
     var hero = document.getElementById('area-slider-home');
     if (!hero) return;
@@ -231,5 +270,8 @@
   } else {
     initAll();
   }
-  window.addEventListener('load', syncHeroColors);
+  window.addEventListener('load', function () {
+    syncHeroColors();
+    upgradeProductSwipers();
+  });
 })();

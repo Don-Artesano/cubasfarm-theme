@@ -12293,10 +12293,18 @@ html body #da-cat-circles .da-cat-circles__nav:disabled {
 	}
 }
 
-/* Telas Full HD (1520px+): listagem de categorias sobe para 4 colunas de produtos ao lado dos filtros */
-@media (min-width: 1520px) {
+/* Telas largas (1440px+): listagem de categorias sobe para 4 colunas ao lado dos filtros */
+@media (min-width: 1440px) {
 	html body #produtos-main #produtos .produtos {
 		grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-		gap: 20px !important;
+		gap: 18px !important;
+	}
+}
+
+/* Telas Full HD (1720px+): 5 colunas de produtos ao lado dos filtros (~294px cada, igual aos 6 da Home) */
+@media (min-width: 1720px) {
+	html body #produtos-main #produtos .produtos {
+		grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+		gap: 18px !important;
 	}
 }
