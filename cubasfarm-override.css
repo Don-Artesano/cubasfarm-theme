@@ -11992,6 +11992,7 @@ html body .produto:has(.flag_indisponivel):hover .foto img {
    ============================================================================ */
 html body #da-cat-circles {
 	width: 100% !important;
+	clear: both !important;
 	padding: 28px 0 8px 0 !important;
 	margin: 0 !important;
 	background: var(--surface-canvas) !important;
@@ -12014,6 +12015,8 @@ html body #da-cat-circles .da-cat-circles__track {
 	flex-direction: row !important;
 	flex-wrap: nowrap !important;
 	align-items: flex-start !important;
+	justify-content: flex-start !important;
+	justify-content: safe center !important;
 	gap: 24px !important;
 	width: 100% !important;
 	overflow-x: auto !important;
