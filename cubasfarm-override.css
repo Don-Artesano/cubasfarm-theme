@@ -12165,3 +12165,119 @@ html body #da-cat-circles .da-cat-circles__nav:disabled {
 		max-width: 86px !important;
 	}
 }
+
+
+/* ============================================================================
+   LARGURA FLUIDA WIDESCREEN MODERNA (ESTILO ZEREZES — 1440px / 1920px+)
+   Aproveita toda a tela com margens laterais limpas de 20px (max-width: 1840px)
+   mantendo textos longos, checkout e login em largura confortavel de leitura.
+   ============================================================================ */
+@media (min-width: 1025px) {
+	/* Header flutuante, barra de ordenacao, breadcrumb e containers principais em largura fluida */
+	html body header#tp-lj,
+	html body header#tp-lj.fixed,
+	html body header#tp-lj.no-fixed {
+		width: calc(100% - 40px) !important;
+		max-width: 1840px !important;
+	}
+
+	html body #wrapper .fluid,
+	html body #wrapper_internas .fluid,
+	html body #header-menu .fluid,
+	html body #area-diferenciais > .fluid,
+	html body #area-diferenciais #container-diferenciais,
+	html body #area-diferenciais #slider-diferenciais,
+	html body .area-lks > .fluid,
+	html body .area-produtos-home > .fluid,
+	html body .area-produtos-home .area-tit-produtos-home > .fluid,
+	html body .area-produtos-home .container-slider > .fluid,
+	html body #sliders-produtos .fluid,
+	html body #container-footer .fluid,
+	html body #mp_filtro .paginacao.ordernar_mobile .inner {
+		width: calc(100% - 40px) !important;
+		max-width: 1840px !important;
+		margin-left: auto !important;
+		margin-right: auto !important;
+		padding-left: 0 !important;
+		padding-right: 0 !important;
+		box-sizing: border-box !important;
+	}
+
+	/* Evita duplo encolhimento quando .fluid estiver aninhado dentro de outro .fluid */
+	html body .fluid .fluid {
+		width: 100% !important;
+		max-width: 100% !important;
+	}
+
+	/* Carrossel circular de categorias e galeria Trustindex na mesma largura fluida */
+	html body #da-cat-circles .da-cat-circles__inner {
+		width: calc(100% - 40px) !important;
+		max-width: 1840px !important;
+		padding: 0 56px !important;
+	}
+
+	html body #da-cat-circles .da-cat-circles__nav--prev {
+		left: 0 !important;
+	}
+
+	html body #da-cat-circles .da-cat-circles__nav--next {
+		right: 0 !important;
+	}
+
+	html body #wrapper > .ti-widget,
+	html body #wrapper_internas > .ti-widget,
+	html body .container-ti-widget,
+	html body .ti-widget {
+		width: calc(100% - 40px) !important;
+		max-width: 1840px !important;
+		margin-left: auto !important;
+		margin-right: auto !important;
+		padding-left: 0 !important;
+		padding-right: 0 !important;
+		box-sizing: border-box !important;
+	}
+
+	/* Pagina de Categorias: area de produtos preenche toda a largura ao lado da barra lateral */
+	html body #produtos-main {
+		display: flex !important;
+		align-items: flex-start !important;
+		gap: 24px !important;
+		width: 100% !important;
+		max-width: 100% !important;
+		box-sizing: border-box !important;
+	}
+
+	html body #produtos-main #menu-left-new {
+		flex: 0 0 264px !important;
+		width: 264px !important;
+		float: none !important;
+	}
+
+	html body #produtos-main #produtos {
+		flex: 1 1 0 !important;
+		min-width: 0 !important;
+		width: auto !important;
+		float: none !important;
+	}
+
+	/* PDP em widescreen: galeria generosa ate 1640px */
+	html body #wrapper_internas:has(#produto) .fluid {
+		max-width: 1640px !important;
+	}
+
+	/* Carrinho, Checkout e Login mantem largura editorial confortavel (1280px) */
+	html body #wrapper_internas:has(#carrinho) .fluid,
+	html body #wrapper_internas:has(#checkoutplus) .fluid,
+	html body #wrapper_internas:has(#pagamento) .fluid,
+	html body #wrapper_internas:has(#login) .fluid {
+		max-width: 1280px !important;
+	}
+}
+
+/* Telas Full HD (1520px+): listagem de categorias sobe para 4 colunas de produtos ao lado dos filtros */
+@media (min-width: 1520px) {
+	html body #produtos-main #produtos .produtos {
+		grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+		gap: 20px !important;
+	}
+}
