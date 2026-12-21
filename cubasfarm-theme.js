@@ -1,19 +1,36 @@
 /**
- * Don Artesano & CubasFarm — Theme Loader + Hero Top-Edge Color Sync
- * 1. Injeta automaticamente cubasfarm-override.css (se ainda nao estiver no <head>)
- * 2. Amostra a cor da borda superior de cada banner em #area-slider-home e aplica
- *    em --da-hero-bg para fundir o banner ate o topo da tela sem degrau de cor.
+ * Don Artesano & CubasFarm — Theme Loader + Preview Gate + Hero Top-Edge Color Sync
+ *
+ * PREVIEW_ONLY = true  -> ativo apenas para quem acessar ?novo=1 (salvo no localStorage; ?novo=0 desativa)
+ * PREVIEW_ONLY = false -> ativo para 100% dos visitantes (producao)
  */
 (function () {
   'use strict';
 
+  var PREVIEW_ONLY = true;
+  var KEY = 'da_novo_layout';
+
+  if (PREVIEW_ONLY) {
+    var params = new URLSearchParams(window.location.search);
+    var active = false;
+    try {
+      if (params.get('novo') === '1') localStorage.setItem(KEY, '1');
+      if (params.get('novo') === '0') localStorage.removeItem(KEY);
+      active = localStorage.getItem(KEY) === '1';
+    } catch (e) {
+      active = params.get('novo') === '1';
+    }
+    if (!active) return;
+  }
+
   // 1. Injeta o CSS automaticamente com base na URL deste proprio script
   if (!document.getElementById('da-novo-layout-css')) {
     var scriptEl = document.currentScript;
-    var cssHref = 'https://don-artesano.github.io/cubasfarm-theme/cubasfarm-override.css';
+    var baseCss = 'https://don-artesano.github.io/cubasfarm-theme/cubasfarm-override.css';
     if (scriptEl && scriptEl.src) {
-      cssHref = scriptEl.src.replace(/cubasfarm-theme(\.min)?\.js/i, 'cubasfarm-override.css');
+      baseCss = scriptEl.src.split('?')[0].replace(/cubasfarm-theme(\.min)?\.js/i, 'cubasfarm-override.css');
     }
+    var cssHref = PREVIEW_ONLY ? (baseCss + '?v=' + Math.floor(Date.now() / 60000)) : baseCss;
     var link = document.createElement('link');
     link.rel = 'stylesheet';
     link.id = 'da-novo-layout-css';
