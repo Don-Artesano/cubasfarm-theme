@@ -1,5 +1,5 @@
 /**
- * Don Artesano & CubasFarm — Theme Loader + Preview Gate + Hero Top-Edge Color Sync
+ * Don Artesano & CubasFarm — Theme Loader + Preview Gate + Hero Color Sync + Circular Category Carousel
  *
  * PREVIEW_ONLY = true  -> ativo apenas para quem acessar ?novo=1 (salvo no localStorage; ?novo=0 desativa)
  * PREVIEW_ONLY = false -> ativo para 100% dos visitantes (producao)
@@ -22,6 +22,20 @@
     }
     if (!active) return;
   }
+
+  // Categorias circulares da Home (facil de editar/reordenar)
+  var HOME_CATEGORIES = [
+    { label: 'Farm Sink Simples', url: '/farm-sink-simples', img: '/uploads/produto_fotos/2_20260610105013078256_674.jpg' },
+    { label: 'Farm Sink Dupla', url: '/farm-sink-dupla', img: '/uploads/produto_fotos/2_20260610120859038914_674.jpg' },
+    { label: 'Farm Sink c/ Calha', url: '/farm-sink-com-calha', img: '/uploads/produto_fotos/2_20230322173213_cubafarmcomcalhafotos3d70cm1.jpg' },
+    { label: 'Cubas de Embutir', url: '/cubas-de-embutir', img: '/uploads/produto_fotos/2_20260610122923093266_674.jpg' },
+    { label: 'Tanques Farm', url: '/tanques-farm-sink', img: '/uploads/produto_fotos/2_20260610123401086810_674.jpg' },
+    { label: 'Cubas de Apoio', url: '/banheiro-cubas-de-apoio', img: '/uploads/produto_fotos/2_20260610124615093895_674.jpg' },
+    { label: 'Bancadas Banheiro', url: '/banheiro-bancadas-de-banheiro', img: '/uploads/produto_fotos/2_20251210125835_prisma_120cm_com_saia.png' },
+    { label: 'Embutir Banheiro', url: '/banheiro-cubas-de-embutir', img: '/uploads/produto_fotos/2_20260608104817_cuba_oasis_embutir.jpg' },
+    { label: 'Torneiras', url: '/acessorios-torneiras', img: '/uploads/produto_fotos/2_20220325171307_torneiradacozinhadebronzeantigoque_main2.jpg' },
+    { label: 'Grades de Proteção', url: '/acessorios-grades-de-protecao', img: '/uploads/produto_fotos/2_20260311175454_g30.jpg' }
+  ];
 
   // 1. Injeta o CSS automaticamente com base na URL deste proprio script
   if (!document.getElementById('da-novo-layout-css')) {
@@ -116,7 +130,75 @@
     }
   }
 
-  function initHeroSync() {
+  // 3. Carrossel Circular de Categorias de Cubas na Home (logo abaixo dos diferenciais)
+  function initCategoryCircles() {
+    var anchor = document.getElementById('area-diferenciais') || document.getElementById('area-slider-home');
+    if (!anchor || document.getElementById('da-cat-circles')) return;
+
+    var section = document.createElement('section');
+    section.id = 'da-cat-circles';
+    section.className = 'da-cat-circles';
+    section.setAttribute('aria-label', 'Navegue por linha de cubas');
+
+    var inner = document.createElement('div');
+    inner.className = 'da-cat-circles__inner';
+
+    var prevBtn = document.createElement('button');
+    prevBtn.type = 'button';
+    prevBtn.className = 'da-cat-circles__nav da-cat-circles__nav--prev';
+    prevBtn.setAttribute('aria-label', 'Categorias anteriores');
+    prevBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>';
+
+    var nextBtn = document.createElement('button');
+    nextBtn.type = 'button';
+    nextBtn.className = 'da-cat-circles__nav da-cat-circles__nav--next';
+    nextBtn.setAttribute('aria-label', 'Próximas categorias');
+    nextBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>';
+
+    var track = document.createElement('div');
+    track.className = 'da-cat-circles__track';
+
+    for (var i = 0; i < HOME_CATEGORIES.length; i++) {
+      var cat = HOME_CATEGORIES[i];
+      var a = document.createElement('a');
+      a.className = 'da-cat-circles__item';
+      a.href = cat.url;
+      a.innerHTML =
+        '<span class="da-cat-circles__ring">' +
+          '<img src="' + cat.img + '" alt="' + cat.label + '" loading="lazy">' +
+        '</span>' +
+        '<span class="da-cat-circles__label">' + cat.label + '</span>';
+      track.appendChild(a);
+    }
+
+    inner.appendChild(prevBtn);
+    inner.appendChild(track);
+    inner.appendChild(nextBtn);
+    section.appendChild(inner);
+    anchor.parentNode.insertBefore(section, anchor.nextSibling);
+
+    function updateArrows() {
+      var maxScroll = track.scrollWidth - track.clientWidth;
+      prevBtn.disabled = track.scrollLeft <= 4;
+      nextBtn.disabled = maxScroll <= 4 || track.scrollLeft >= maxScroll - 4;
+    }
+
+    prevBtn.addEventListener('click', function () {
+      track.scrollBy({ left: -Math.max(280, track.clientWidth * 0.6), behavior: 'smooth' });
+    });
+
+    nextBtn.addEventListener('click', function () {
+      track.scrollBy({ left: Math.max(280, track.clientWidth * 0.6), behavior: 'smooth' });
+    });
+
+    track.addEventListener('scroll', updateArrows, { passive: true });
+    window.addEventListener('resize', updateArrows);
+    setTimeout(updateArrows, 100);
+  }
+
+  function initAll() {
+    initCategoryCircles();
+
     var hero = document.getElementById('area-slider-home');
     if (!hero) return;
 
@@ -136,9 +218,9 @@
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initHeroSync);
+    document.addEventListener('DOMContentLoaded', initAll);
   } else {
-    initHeroSync();
+    initAll();
   }
   window.addEventListener('load', syncHeroColors);
 })();
