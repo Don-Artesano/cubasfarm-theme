@@ -6211,7 +6211,8 @@ ul.atendimento-footer li svg {
 	html body #area-slider-home {
 		position: relative !important;
 		z-index: 5 !important;
-		background: var(--color-azul-onix) !important;
+		background: var(--da-hero-bg, var(--color-azul-onix)) !important;
+		transition: background-color 320ms ease !important;
 		min-height: 584px !important;
 		padding-top: 144px !important;
 		margin-top: 0 !important;
@@ -6243,7 +6244,8 @@ ul.atendimento-footer li svg {
 		display: flex !important;
 		flex-direction: column !important;
 		justify-content: flex-end !important;
-		background: var(--color-azul-onix) !important;
+		background: var(--da-hero-bg, var(--color-azul-onix)) !important;
+		transition: background-color 320ms ease !important;
 	}
 
 	html body #area-slider-home #slider-home .swiper-slide a {
@@ -10318,7 +10320,8 @@ html body .bricks--component-popup button[type="submit"]:hover {
 		width: 100% !important;
 		margin: 0 !important;
 		padding-top: 176px !important;
-		background: var(--color-azul-onix) !important;
+		background: var(--da-hero-bg, var(--color-azul-onix)) !important;
+		transition: background-color 320ms ease !important;
 		border-radius: 0 0 var(--radius-2xl) var(--radius-2xl) !important;
 		box-shadow: var(--shadow-lg) !important;
 		overflow: hidden !important;
@@ -10338,7 +10341,8 @@ html body .bricks--component-popup button[type="submit"]:hover {
 		display: flex !important;
 		flex-direction: column !important;
 		justify-content: flex-end !important;
-		background: var(--color-azul-onix) !important;
+		background: var(--da-hero-bg, var(--color-azul-onix)) !important;
+		transition: background-color 320ms ease !important;
 	}
 
 	html body #area-slider-home #slider-home .swiper-slide a {
